@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联系设计师 · 发送文件</title>
+<meta name="description" content="平台敏感词监控不回任何消息，请扫二维码与设计师一对一沟通。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      </span>
+      发送文件
+    </div>
+    <span class="tag"><span class="dot"></span>ONE-CLICK TRANSFER</span>
+  </header>
+
+  <main>
+    <section class="hero contact-hero">
+      <div class="eyebrow">Contact</div>
+      <h1>联系<em>设计师</em></h1>
+
+      <div class="notice">
+        <div class="notice-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        </div>
+        <div class="notice-text">
+          <div class="notice-title">平台敏感词监控 不回任何消息</div>
+          <div class="notice-desc">站内不做沟通，消息一律不回。请走下方二维码。</div>
+        </div>
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-box" id="qrBox">
+          <img id="qrImg" alt="设计师二维码" hidden>
+          <div class="qr-ph" id="qrPh">
+            <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3V3Zm11 0h7v7h-7V3ZM3 14h7v7H3v-7Zm11 0h3v3h-3v-3Zm4 0h3v3h-3v-3Zm-4 4h3v3h-3v-3Zm4 0h3v3h-3v-3Z"/></svg>
+            <div class="qr-ph-t">二维码未配置</div>
+            <div class="qr-ph-d">把图片放到 html/qrcode.png<br>或改 contact.html 里的 QR_SRC</div>
+          </div>
+          <div class="qr-scan" aria-hidden="true"></div>
+        </div>
+
+        <div class="qr-meta">
+          <div class="qr-tip">扫上方二维码与设计师一对一沟通 <a class="mini-link" id="qrOpen" href="#" target="_blank" rel="noopener">↗</a></div>
+          <div class="qr-sub">WECHAT · ONE-ON-ONE · 扫码直达</div>
+        </div>
+
+        <div class="qr-actions">
+          <button class="btn" id="saveBtn">保存二维码 ↗</button>
+          <button class="btn ghost" id="copyBtn">复制链接</button>
+        </div>
+      </div>
+
+      <div class="back-row">
+        <button class="back" id="backBtn">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          返回上一步
+        </button>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <div class="k">01 / CHANNEL</div>
+          <div class="v">仅二维码通道</div>
+          <div class="d">站内不收消息，只认扫码这一条通道。</div>
+        </div>
+        <div class="feature">
+          <div class="k">02 / REASON</div>
+          <div class="v">敏感词监控</div>
+          <div class="d">平台侧有敏感词监控，站内沟通不可靠。</div>
+        </div>
+        <div class="feature">
+          <div class="k">03 / EPHEMERAL</div>
+          <div class="v">端口用后即失效</div>
+          <div class="d">一次性文件快传端口，页面关闭后失效。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <span>© 2026 发送文件 · 静态界面演示</span>
+      <span>一次性文件快传端口 · 页面关闭后失效</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+  /* ===== 可配置区：改这两行即可 =====
+     QR_SRC   二维码图片路径，换成你自己的二维码
+     QR_LINK  扫码落地页；留空则用图片本身（扫码即加好友）          */
+  const QR_SRC = 'qrcode.png';
+  const QR_LINK = '';
+
+  const qrImg = document.getElementById('qrImg');
+  const qrPh = document.getElementById('qrPh');
+  const qrBox = document.getElementById('qrBox');
+  const qrOpen = document.getElementById('qrOpen');
+  const toast = document.getElementById('toast');
+  const params = new URLSearchParams(location.search);
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(showToast.t);
+    showToast.t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }
+
+  // 带图才显示，没图保留占位，不出现裂图
+  qrImg.src = QR_SRC;
+  qrImg.onload = () => { qrImg.hidden = false; qrPh.style.display = 'none'; };
+  qrImg.onerror = () => { qrImg.hidden = true; qrPh.style.display = ''; };
+
+  // 有落地页就让右上角箭头可用，否则禁用
+  if (QR_LINK) {
+    qrOpen.href = QR_LINK;
+  } else {
+    qrOpen.style.pointerEvents = 'none';
+    qrOpen.style.opacity = '.35';
+  }
+
+  // 保存二维码：有图存图，无图提示未配置
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    if (!qrImg.complete || qrImg.naturalWidth < 1) { showToast('二维码未配置'); return; }
+    const a = document.createElement('a');
+    a.href = QR_SRC;
+    a.download = '设计师二维码.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('已开始下载');
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const url = QR_LINK || location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('链接已复制');
+    } catch (e) {
+      const t = document.createElement('textarea');
+      t.value = url;
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); showToast('链接已复制'); }
+      catch (_) { showToast('复制失败，请手动复制'); }
+      t.remove();
+    }
+  });
+
+  // 返回上一步：优先历史回退，无历史则回首页
+  document.getElementById('backBtn').addEventListener('click', () => {
+    const from = params.get('from');
+    if (history.length > 1) { history.back(); return; }
+    location.href = 'index.html';
+  });
+</script>
+</body>
+</html>
