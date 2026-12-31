@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一键快传输</title>
+<meta name="description" content="一键快传输，单次极速发送最大 1024MB，定向传输全程加密，一次性文件快传端口页面关闭后失效。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      </span>
+      发送文件
+    </div>
+    <span class="tag"><span class="dot"></span>ONE-CLICK TRANSFER</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Fast &amp; Private</div>
+      <h1>一键<em>快传输</em></h1>
+      <p class="sub">不用注册，不用等。打开文件端口，把文件交给对面那个人。</p>
+
+      <!-- 已移除拖拽上传框，改为直接建立端口 -->
+      <div class="actions">
+        <button class="btn" id="sendBtn">上传文件 ↗</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <span>© 2026 发送文件 · 静态界面演示</span>
+      <span>单次极速发送 · 定向传输 · 一次性端口</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+  const sendBtn = document.getElementById('sendBtn');
+
+  // 纯界面演示：无上传、无进度条、无任何网络请求，点击直接跳到联系设计师页
+  sendBtn.addEventListener('click', () => {
+    sendBtn.disabled = true;
+    sendBtn.textContent = '跳转中…';
+    location.href = 'contact.html?from=index';
+  });
+</script>
+</body>
+</html>
